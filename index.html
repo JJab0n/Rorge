@@ -520,8 +520,16 @@
       color: #666;
     }
 
+    .gracias {
+      margin: 2rem 0 0;
+      text-align: center;
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      line-height: 1.15;
+    }
+
     .paso[hidden],
-    form button[hidden] {
+    form button[hidden],
+    form [hidden] {
       display: none !important;
     }
 
@@ -1116,7 +1124,7 @@
     </p>
   </section>
 
-  <form onsubmit="event.preventDefault(); this.querySelector('.fine').textContent = 'Recibido en esta prueba. Cuando la publiquemos, la respuesta llegará a vuestro correo.';">
+  <form>
 
     <label class="stack">
       Nombre y apellidos
@@ -1187,9 +1195,8 @@
 
     <button type="submit" hidden>Enviar</button>
 
-    <p class="fine">
-      El formulario, por ahora, solo se enseña.
-    </p>
+    <p class="fine" hidden></p>
+    <p class="gracias" hidden>Mil gracias por tu respuesta</p>
 
   </form>
 
@@ -1439,7 +1446,13 @@
     const preboda = pasoCierre.querySelector('select[name="preboda"]');
     const preguntaBus = pasoCierre.querySelector(".pregunta-bus");
     const preguntaPreboda = pasoCierre.querySelector(".pregunta-preboda");
-    const enviar = document.querySelector('form button[type="submit"]');
+    const form = document.querySelector("form");
+    const enviar = form.querySelector('button[type="submit"]');
+    const aviso = form.querySelector(".fine");
+    const gracias = form.querySelector(".gracias");
+    // Dirección de la hoja de Google. Vacía hasta que la peguéis
+    // (está explicada en guardar-respuestas.gs).
+    const HOJA_URL = "https://script.google.com/macros/s/AKfycbwBymksWlZAOdqQX6S99ipaBUBNJFqiZa5GOq4IcYT7-k4lNHePaJuBoh7iPkgINfvu0A/exec";
 
     function mostrarPaso(paso, visible) {
       paso.hidden = !visible;
@@ -1477,6 +1490,57 @@
     guest.addEventListener("change", actualizarFormulario);
     bus.addEventListener("change", actualizarFormulario);
     preboda.addEventListener("change", actualizarFormulario);
+
+    function textoElegido(select) {
+      const option = select.selectedOptions[0];
+      return option && !option.disabled ? option.textContent.trim() : "";
+    }
+
+    function textoCampo(field) {
+      return field && !field.disabled ? field.value.trim() : "";
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      aviso.hidden = true;
+
+      const respuesta = {
+        nombre: textoCampo(form.nombre),
+        asistencia: textoElegido(asistencia),
+        menu: textoCampo(form.menu),
+        acompananteSiNo: guest.disabled ? "" : textoElegido(guest),
+        nombreAcompanante: textoCampo(form.acompanante),
+        menuAcompanante: textoCampo(form.elements["menu-acompanante"]),
+        autobus: bus.disabled ? "" : textoElegido(bus),
+        preboda: preboda.disabled ? "" : textoElegido(preboda)
+      };
+
+      enviar.disabled = true;
+
+      if (HOJA_URL) {
+        try {
+          await fetch(HOJA_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(respuesta)
+          });
+        } catch (error) {
+          enviar.disabled = false;
+          aviso.textContent = "No se ha podido enviar. Inténtalo otra vez.";
+          aviso.hidden = false;
+          return;
+        }
+      }
+
+      form.querySelectorAll(".stack, .paso, button").forEach(elemento => {
+        elemento.hidden = true;
+      });
+      gracias.hidden = false;
+
+      const confirmar = navSections.find(item => item.section.id === "confirmar");
+      if (confirmar) scrollToTitle(confirmar);
+    });
 
     /* MENÚ FIJO */
 
