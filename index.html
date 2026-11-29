@@ -1211,7 +1211,7 @@
       </p>
 
       <p>
-        Un veintinueve de mayo que, sin saberlo, nos estaba cambiando la vida. Y que terminó convirtiéndose en una promesa; en nuestra forma de decirnos que sí, de elegirnos, de cuidarnos y de seguir encontrándonos, día tras día.
+        Un veintinueve de mayo que, sin saberlo, nos estaba cambiando la vida. Y que terminó convirtiéndose en una promesa; en nuestra forma de decirnos que sí, de elegirnos, de cuidarnos y de seguir encontrándonos cada día.
       </p>
 
       <p>
@@ -1246,7 +1246,7 @@
 
       <li class="reveal">
         <time>11:45</time>
-        <strong>AUTOBÚS</strong>
+        <strong>AUTOBÚS (Solo Jaraíz)</strong>
         <span>
           Desde Jaraíz de la Vera llega una buena parte de nuestra gente favorita. 
         </span>
@@ -1269,7 +1269,7 @@
 
       <li class="reveal">
         <time>00:00</time>
-        <strong>AUTOBÚS</strong>
+        <strong>AUTOBÚS (Solo Jaraíz)</strong>
         <span>
           Pies cansados, alguna copa de más y una sonrisa de oreja a oreja.
         </span>
@@ -1311,7 +1311,7 @@
           Plasencia
         </p>
         <p class="blurb">
-          Un lugar muy especial donde dos catedrales se unen en una: la Vieja y la Nueva. Y donde nos daremos el sí, quiero.
+          Un lugar muy especial donde dos catedrales se unen en una: la Vieja y la Nueva. Aquí nos daremos el sí, quiero.
         </p>
       </article>
 
@@ -1368,7 +1368,7 @@
     </p>
 
     <p class="line">
-      Aquí os esperamos con un poquito de flamenquito en directo, que siempre alegra el corazón, algo rico para picar y muchas ganas de veros.
+      Aquí os esperamos con flamenquito en directo, que siempre alegra el corazón, algo rico para picar y muchas ganas de veros.
     </p>
     <p class="line">
       Está todo al ladito de la Catedral, ¡así que no tiene pérdida!
@@ -1384,12 +1384,11 @@
     <div class="banner-copy reveal">
 
       <h2>
-        OS ESPERAMOS
-        <em>con muchas ganas</em>
+        <em>¿Contamos contigo?</em>
       </h2>
 
       <a class="ghost" href="#confirmar">
-        CONFIRMAR
+        CONFIRMA
       </a>
 
     </div>
@@ -1441,42 +1440,6 @@
     const preguntaBus = pasoCierre.querySelector(".pregunta-bus");
     const preguntaPreboda = pasoCierre.querySelector(".pregunta-preboda");
     const enviar = document.querySelector('form button[type="submit"]');
-    let prebodaConAcompanante = null;
-
-    function opcionesPreboda(conAcompanante) {
-      if (prebodaConAcompanante === conAcompanante) return;
-      prebodaConAcompanante = conAcompanante;
-
-      const anterior = preboda.value;
-      const opciones = conAcompanante
-        ? [
-            ["", "Elige una opción"],
-            ["solo", "Sí, pero voy yo solo"],
-            ["dos", "Sí, vamos los dos"],
-            ["no", "No"]
-          ]
-        : [
-            ["", "Elige una opción"],
-            ["si", "Sí"],
-            ["no", "No"]
-          ];
-
-      preboda.replaceChildren();
-      for (const [value, texto] of opciones) {
-        const option = document.createElement("option");
-        option.value = value;
-        option.textContent = texto;
-        if (value === "") {
-          option.disabled = true;
-          option.selected = true;
-        }
-        preboda.append(option);
-      }
-
-      if (opciones.some(([value]) => value !== "" && value === anterior)) {
-        preboda.value = anterior;
-      }
-    }
 
     function mostrarPaso(paso, visible) {
       paso.hidden = !visible;
@@ -1507,7 +1470,6 @@
       mostrarPaso(pasoCierre, respondioAcompanante);
       preguntaBus.textContent = conAcompanante ? "¿Necesitáis bus?" : "¿Necesitas bus?";
       preguntaPreboda.textContent = conAcompanante ? "¿Venís a la preboda?" : "¿Vienes a la preboda?";
-      opcionesPreboda(conAcompanante);
       enviar.hidden = !desplegables.every(elegido);
     }
 
