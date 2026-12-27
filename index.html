@@ -81,7 +81,7 @@
 
 
     nav.scrolled {
-      background: rgba(19, 19, 19, 0.95);
+      background: #131313;
       box-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
       padding-block: 0.7rem;
     }
@@ -402,6 +402,7 @@
 
     .invite .please {
       margin-top: 0;
+      padding-top: 0.5rem;
       font-family: "Tangerine", cursive;
       font-weight: 700;
       font-size: clamp(3.4rem, 8vw, 5.2rem);
@@ -995,7 +996,7 @@
 
       nav.scrolled {
         padding-block: 0.55rem;
-        background: rgba(19, 19, 19, 0.97);
+        background: #131313;
       }
       .nav-links {
         width: 100%;
@@ -1129,8 +1130,8 @@
         <em>y</em>
         <span class="name">Jorge</span>
       </h1>
-      <p class="married">nos casamos</p>
-      <p class="when">29 de MAYO de 2027</p>
+      <p class="married">¡Nos casamos!</p>
+      <p class="when">29 de mayo de 2027</p>
     </div>
 
   </header>
@@ -1140,8 +1141,12 @@
   <section class="count-block">
 
     <h2 class="count-title reveal">
-      FALTAN PARA LA <em>boda</em>
+      OPERACIÓN <em>boda</em>
     </h2>
+
+    <p class="venue">
+      Comienza la cuenta atrás:
+    </p>
 
     <div class="clock" id="clock" role="timer" aria-label="Tiempo restante para la boda">
       <div class="clock-unit"><span class="clock-value" id="clock-days">0</span><span class="clock-label">DÍAS</span></div>
@@ -1166,7 +1171,7 @@
         <em>save the</em>DATE
       </p>
 
-      <p class="date-row">29 de MAYO de 2027</p>
+      <p class="date-row">29 de mayo de 2027</p>
 
       <p class="venue">
         Plasencia
@@ -1185,10 +1190,12 @@
   <!-- CONFIRMACIÓN -->
 
   <section class="invite reveal" id="confirmar">
-    <p class="please">por favor</p>
-    <h2>CONFIRMANOS</h2>
+    
+    <p class="please">Confírmanos tu</p>
+    <h2>ASISTENCIA</h2>
+
     <p>
-      Nos encantaría contar contigo. Rellena el formulario antes del
+      Nos encantaría contar contigo, por eso te pedimos que, por favor, rellenes el formulario antes del
       <strong>1 de marzo</strong>.
       
     </p>
@@ -1212,14 +1219,14 @@
 
     <div class="paso" data-paso="menu" hidden>
       <label class="stack">
-        ¿Tienes alguna alergia, intolerancia o prefieres menú vegano?
+        ¿Tienes alguna alergia, intolerancia o prefieres menú vegetariano?
         <textarea name="menu"></textarea>
       </label>
     </div>
 
     <div class="paso" data-paso="guest" hidden>
       <label class="stack">
-        ¿Vienes con acompañante?
+        ¿Vendrás con acompañante?
         <select name="guest" required>
           <option value="" selected disabled>Elige una opción</option>
           <option value="si">Sí</option>
@@ -1237,7 +1244,7 @@
 
     <div class="paso" data-paso="menu-acompanante" hidden>
       <label class="stack">
-        ¿Tiene alguna alergia, intolerancia o prefiere menú vegano?
+        ¿Tiene alguna alergia, intolerancia o prefiere menú vegetariano?
         <textarea name="menu-acompanante"></textarea>
       </label>
     </div>
@@ -1245,7 +1252,7 @@
     <div class="paso" data-paso="cierre" hidden>
       <label class="stack">
         <span class="pregunta-bus">¿Necesitas autobús?</span>
-        <small class="bus-note">El autobús solo está disponible para las personas de Jaraíz de la Vera, el sábado 29 de mayo (ida y vuelta).</small>
+        <small class="bus-note">El servicio de autobús está reservado quienes se desplacen desde Jaraíz de la Vera, el sábado 29 de Mayo (ida y vuelta).</small>
         <select name="bus" required>
           <option value="" selected disabled>Elige una opción</option>
           <option value="si">Sí</option>
@@ -1254,7 +1261,7 @@
       </label>
 
       <label class="stack">
-        <span class="pregunta-preboda">¿Vienes a la preboda?</span>
+        <span class="pregunta-preboda"> Un solo día se nos queda corto, ¿nos vemos también en la preboda?</span>
         <select name="preboda" required>
           <option value="" selected disabled>Elige una opción</option>
           <option value="si">Sí</option>
@@ -1462,7 +1469,7 @@
       </h2>
 
       <a class="ghost" href="#confirmar">
-        CONFIRMA
+        CONFIRMA AQUÍ
       </a>
 
     </div>
@@ -1517,7 +1524,6 @@
     const bus = pasoCierre.querySelector('select[name="bus"]');
     const preboda = pasoCierre.querySelector('select[name="preboda"]');
     const preguntaBus = pasoCierre.querySelector(".pregunta-bus");
-    const preguntaPreboda = pasoCierre.querySelector(".pregunta-preboda");
     const form = document.querySelector("form");
     const enviar = form.querySelector('button[type="submit"]');
     const aviso = form.querySelector(".fine");
@@ -1553,8 +1559,7 @@
       mostrarPaso(pasoAcompanante, conAcompanante);
       mostrarPaso(pasoMenuAcompanante, conAcompanante);
       mostrarPaso(pasoCierre, respondioAcompanante);
-      preguntaBus.textContent = conAcompanante ? "¿Necesitáis autobus?" : "¿Necesitas autobus?";
-      preguntaPreboda.textContent = conAcompanante ? "¿Venís a la preboda?" : "¿Vienes a la preboda?";
+      preguntaBus.textContent = conAcompanante ? "¿Necesitáis autobús?" : "¿Necesitas autobús?";
       enviar.hidden = !desplegables.every(elegido);
     }
 
