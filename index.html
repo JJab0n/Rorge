@@ -16,7 +16,7 @@
       --paper: #ffffff;
       --muted: #3a3a3a;
       --gray: #e6e6e6;
-      --section-space: clamp(4.5rem, 8vw, 6.5rem);
+      --section-space: clamp(3rem, 5.33vw, 4.33rem);
     }
 
     * {
@@ -261,17 +261,28 @@
     .count-block {
       position: relative;
       text-align: center;
-      padding: clamp(4.5rem, 8vw, 6rem) 1rem clamp(5rem, 10vw, 7rem);
+      padding: clamp(3rem, 5.33vw, 4rem) 1rem 3.7rem;
+    }
+
+    .cat-frame {
+      position: relative;
+      width: 227px;
+      height: 146px;
+      margin: 2.2rem auto 0;
     }
 
     img.cat {
-      width: 118px;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 140px;
       height: auto;
-      margin: 1.6rem auto 0;
+      aspect-ratio: 569 / 1024;
+      margin: 0;
       object-fit: contain;
       filter: none;
       pointer-events: none;
-      transform: rotate(-98deg);
+      transform: translate(-50%, -50%) rotate(0deg);
     }
 
     .count-title {
@@ -386,10 +397,11 @@
 
     .invite {
       text-align: center;
-      padding: clamp(5rem, 10vw, 7.5rem) 1rem 0;
+      padding: clamp(3.33rem, 6vw, 4.67rem) 1rem 0;
     }
 
     .invite .please {
+      margin-top: 0;
       font-family: "Tangerine", cursive;
       font-weight: 700;
       font-size: clamp(3.4rem, 8vw, 5.2rem);
@@ -417,7 +429,7 @@
 
     form {
       width: min(680px, calc(100% - 2.4rem));
-      margin: 2.2rem auto var(--section-space);
+      margin: 2.2rem auto clamp(4.4rem, 8vw, 6.5rem);
     }
 
     form p,
@@ -564,7 +576,7 @@
     /* HORARIO Y CRONOLOGÍA */
 
     .band {
-      padding: clamp(5rem, 9vw, 7rem) 1rem;
+      padding: clamp(3.33rem, 6vw, 4.67rem) 1rem;
       text-align: center;
       background: #fff;
     }
@@ -636,7 +648,7 @@
     /* TRANSICIÓN ENTRE EL DÍA Y EL LUGAR */
 
     #detalles {
-      padding-bottom: clamp(2.4rem, 5vw, 3.4rem);
+      padding-bottom: clamp(1.6rem, 3.33vw, 2.27rem);
     }
 
     .ornament-day {
@@ -645,14 +657,15 @@
       background: linear-gradient(to right, transparent, #a0a0a0 50%, transparent);
     }
 
-    .ornament-day + .places {
-      padding-top: clamp(2.8rem, 5vw, 3.8rem);
+    .ornament-day + .places,
+    .ornament + .preboda {
+      padding-top: clamp(1.87rem, 3.33vw, 2.53rem);
     }
 
     /* UBICACIONES */
 
     .places {
-      padding: clamp(4.2rem, 7vw, 5.8rem) 1rem clamp(4.8rem, 8vw, 6.5rem);
+      padding: clamp(2.8rem, 4.67vw, 3.87rem) 1rem clamp(3.2rem, 5.33vw, 4.33rem);
       text-align: center;
       background: #fff;
     }
@@ -755,7 +768,7 @@
     /* PREBODA */
 
     .preboda {
-      padding: clamp(4.5rem, 8vw, 6.5rem) 1rem clamp(5rem, 10vw, 7.5rem);
+      padding: clamp(3rem, 5.33vw, 4.33rem) 1rem clamp(3.33rem, 6.67vw, 5rem);
       text-align: center;
       background: #fff;
     }
@@ -800,12 +813,72 @@
       width: min(38rem, calc(100% - 2rem));
       margin: 1.15rem auto 0;
       font-style: italic;
-      font-size: 1.45rem;
+      font-size: 1.28rem;
       line-height: 1.4;
     }
 
     .preboda .line + .line {
       margin-top: 0.75rem;
+    }
+
+    /* REGALO */
+
+    .regalo {
+      padding: clamp(1.6rem, 3vw, 2.2rem) 1rem clamp(2.2rem, 4vw, 3rem);
+      text-align: center;
+      background: #fff;
+    }
+
+    .regalo h2 {
+      font-weight: 400;
+      font-size: clamp(3.4rem, 8vw, 5.4rem);
+      letter-spacing: 0.03em;
+      line-height: 0.85;
+    }
+
+    .regalo h2 em {
+      font-family: "Tangerine", cursive;
+      font-style: normal;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .regalo .line {
+      width: min(38rem, calc(100% - 2rem));
+      margin: 0 auto;
+      font-style: italic;
+      font-size: 1.45rem;
+      line-height: 1.4;
+    }
+
+    .regalo .cuenta {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.7rem 1.1rem;
+      border: 1px solid #161616;
+      border-radius: 12px;
+      background: #fff;
+      color: inherit;
+      font: inherit;
+      font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+      letter-spacing: 0.08em;
+      line-height: 1.35;
+      cursor: pointer;
+    }
+
+    .regalo .copiado {
+      margin-top: 0.45rem;
+      font-size: 1rem;
+      font-style: italic;
+    }
+
+    .regalo .cols {
+      width: min(36rem, 100%);
+      margin: 1.8rem auto 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      align-items: start;
     }
 
     /* DESPEDIDA */
@@ -946,28 +1019,33 @@
       }
 
       /* Ritmo uniforme en móvil: espacio deliberado alrededor de cada separador. */
-      .band { padding-top: 4.5rem; padding-bottom: 3.25rem; }
+      .band { padding-top: 3rem; padding-bottom: 2.17rem; }
+      .invite { padding-top: 3rem; }
       .ornament {
         width: 116px;
         height: 2px;
         opacity: 1;
         background: linear-gradient(to right, transparent 0%, #c4c4c4 35%, #b7b7b7 50%, #c4c4c4 65%, transparent 100%);
       }
-      #detalles { padding-bottom: 3.25rem; }
-      .ornament-day + .places { padding-top: 3.25rem; }
-      .places { padding-bottom: 3.25rem; }
-      .ornament + .preboda { padding-top: 3.25rem; }
-      .preboda { padding-bottom: 4.5rem; }
+      #detalles { padding-bottom: 2.17rem; }
+      .ornament-day + .places { padding-top: 2.17rem; }
+      .places { padding-bottom: 2.17rem; }
+      .ornament + .preboda { padding-top: 2.17rem; }
+      .preboda { padding-bottom: 3rem; }
+      .regalo { padding-top: 1.6rem; padding-bottom: 2.2rem; }
+      .regalo .cols { gap: 0.6rem; }
+      .regalo .who { letter-spacing: 0.06em; font-size: 1.2rem; }
+      form { margin-bottom: 10rem; }
 
 
       /* Composición tipográfica: evitar solapamientos de las dos fuentes. */
-      .story h2, .band h2, .places h2, .preboda h2 {
+      .story h2, .band h2, .places h2, .preboda h2, .regalo h2 {
         font-size: clamp(2.8rem, 10.5vw, 4.4rem);
         line-height: 1.02;
         letter-spacing: 0.01em;
         overflow-wrap: normal;
       }
-      .story h2 em, .band h2 em, .places h2 em, .preboda h2 em {
+      .story h2 em, .band h2 em, .places h2 em, .preboda h2 em, .regalo h2 em {
         display: inline-block;
         line-height: 0.9;
         vertical-align: baseline;
@@ -997,7 +1075,7 @@
     @media (max-width: 360px) {
       nav { font-size: 0.73rem; padding-inline: 0.25rem; }
       .nav-links { gap: 0.12rem; }
-      .story h2, .band h2, .places h2, .preboda h2 {
+      .story h2, .band h2, .places h2, .preboda h2, .regalo h2 {
         font-size: clamp(2.65rem, 10.4vw, 3.3rem);
       }
       .clock-label { font-size: 0.58rem; letter-spacing: 0; }
@@ -1052,7 +1130,7 @@
         <span class="name">Jorge</span>
       </h1>
       <p class="married">nos casamos</p>
-      <p class="when">29 DE MAYO 2027</p>
+      <p class="when">29 de MAYO de 2027</p>
     </div>
 
   </header>
@@ -1062,7 +1140,7 @@
   <section class="count-block">
 
     <h2 class="count-title reveal">
-      FALTA PARA LA <em>boda</em>
+      FALTAN PARA LA <em>boda</em>
     </h2>
 
     <div class="clock" id="clock" role="timer" aria-label="Tiempo restante para la boda">
@@ -1072,7 +1150,9 @@
       <div class="clock-unit"><span class="clock-value" id="clock-seconds">00</span><span class="clock-label">SEGUNDOS</span></div>
     </div>
 
-    <img class="cat" src="images/luigi.png" alt="" width="176" decoding="async" loading="lazy">
+    <div class="cat-frame">
+      <img class="cat" src="images/luigi.png" alt="" width="569" height="1024" decoding="async">
+    </div>
 
   </section>
 
@@ -1086,11 +1166,10 @@
         <em>save the</em>DATE
       </p>
 
-      <p class="date-row">29 DE MAYO 2027</p>
+      <p class="date-row">29 de MAYO de 2027</p>
 
       <p class="venue">
         Plasencia
-        <small>La Catedral y el Parador</small>
       </p>
 
       <p class="cal">
@@ -1107,11 +1186,11 @@
 
   <section class="invite reveal" id="confirmar">
     <p class="please">por favor</p>
-    <h2>CONFIRMA</h2>
+    <h2>CONFIRMANOS</h2>
     <p>
-      Nos encantaría contar contigo.
-      <strong>Antes del 1 de marzo</strong>,
-      dinos si vienes.
+      Nos encantaría contar contigo. Rellena el formulario antes del
+      <strong>1 de marzo</strong>.
+      
     </p>
   </section>
 
@@ -1123,7 +1202,7 @@
     </label>
 
     <label class="stack">
-      ¿Vienes?
+      ¿Vas a asistir?
       <select name="asistencia" required>
         <option value="" selected disabled>Elige una opción</option>
         <option value="si">Sí, allí estaré</option>
@@ -1229,7 +1308,7 @@
   <section class="band" id="detalles">
 
     <h2 class="reveal">
-      EL DÍA <em>horario</em>
+      EL <em>día</em>
     </h2>
 
     <figure class="day-illustration reveal">
@@ -1242,7 +1321,7 @@
         <time>11:45</time>
         <strong>AUTOBÚS (Solo Jaraíz)</strong>
         <span>
-          Desde Jaraíz de la Vera llega una buena parte de nuestra gente favorita. 
+          Desde Jaraíz de la Vera llega una parte de nuestra gente favorita. 
         </span>
       </li>
 
@@ -1250,7 +1329,7 @@
         <time>13:00</time>
         <strong>CEREMONIA</strong>
         <span>
-          Nos prometemos compartir la vida… ¡y todas las locuras que vengan con ella!
+          Nos prometemos compartir la vida.
         </span>
       </li>
 
@@ -1258,7 +1337,8 @@
         <time>14:30</time>
         <strong>CELEBRACIÓN</strong>
         <span>
-          Los nervios ya han pasado, los anillos están puestos y ahora toca disfrutar.        </span>
+          Los nervios ya han pasado, ahora toca disfrutar.
+        </span>
       </li>
 
       <li class="reveal">
@@ -1389,13 +1469,18 @@
 
   </section>
 
-  <!-- CONTACTO -->
+  <!-- REGALO -->
 
-  <section class="contact">
+  <section class="regalo" id="regalo">
+
+    <p class="line reveal">
+      Este es nuestro número de cuenta:
+    </p>
+
+    <button type="button" class="cuenta" data-cuenta="ES50 2080 3600 4930 4005 4402">ES50 2080 3600 4930 4005 4402</button>
+    <p class="copiado" hidden>Copiado</p>
 
     <div class="cols">
-
-      <h2 class="reveal">ESCRÍBENOS</h2>
 
       <p class="who">
         Rocío
@@ -1468,7 +1553,7 @@
       mostrarPaso(pasoAcompanante, conAcompanante);
       mostrarPaso(pasoMenuAcompanante, conAcompanante);
       mostrarPaso(pasoCierre, respondioAcompanante);
-      preguntaBus.textContent = conAcompanante ? "¿Necesitáis bus?" : "¿Necesitas bus?";
+      preguntaBus.textContent = conAcompanante ? "¿Necesitáis autobus?" : "¿Necesitas autobus?";
       preguntaPreboda.textContent = conAcompanante ? "¿Venís a la preboda?" : "¿Vienes a la preboda?";
       enviar.hidden = !desplegables.every(elegido);
     }
@@ -1704,6 +1789,61 @@
 
     tick();
     setInterval(tick, 1000);
+
+    const cat = document.querySelector("img.cat");
+    const catFrame = document.querySelector(".cat-frame");
+    function fitCatFrame() {
+      if (!cat || !catFrame) return;
+      const rect = cat.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      catFrame.style.width = `${Math.ceil(rect.width)}px`;
+      catFrame.style.height = `${Math.ceil(rect.height)}px`;
+    }
+    if (cat) {
+      if (cat.complete) fitCatFrame();
+      else cat.addEventListener("load", fitCatFrame, { once: true });
+    }
+
+    const cuenta = document.querySelector(".cuenta");
+    const copiado = document.querySelector(".copiado");
+    let avisoCuenta = 0;
+
+    function copiarConSeleccion(texto) {
+      const area = document.createElement("textarea");
+      area.value = texto;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.top = "0";
+      area.style.left = "0";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.focus();
+      area.select();
+      const ok = document.execCommand("copy");
+      area.remove();
+      return ok;
+    }
+
+    async function copiarCuenta() {
+      const texto = cuenta.dataset.cuenta;
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(texto);
+        ok = true;
+      } catch (error) {
+        ok = copiarConSeleccion(texto);
+      }
+      copiado.textContent = ok ? "Copiado" : "No se ha podido copiar";
+      copiado.hidden = false;
+      clearTimeout(avisoCuenta);
+      avisoCuenta = setTimeout(() => {
+        copiado.hidden = true;
+      }, 1800);
+    }
+
+    if (cuenta && copiado) {
+      cuenta.addEventListener("click", copiarCuenta);
+    }
 
   </script>
 
